@@ -1,0 +1,42 @@
+Task Management System Enhancement Report
+=========================================
+
+What was enhanced
+-----------------
+- **Priority-aware scheduling**: `simulateConcurrentProgress` now selects runnable tasks using a max-heap with dynamic aging to avoid starvation.
+- **Event-driven dependency unlocking**: Status changes emit events (`statusChanged`, `unlocked`, `taskAdded`); dependents automatically unlock and can auto-start when prerequisites complete.
+- **Batch operations & indexing**: Added `batchAddTasks`, `batchAssign`, and user-task indexing for fast retrieval via `getTasksByUser`.
+- **Dependency resolution & validation**: `resolveDependencies()` performs a topological sort and detects cycles in the DAG.
+- **Subtask wiring**: `addSubTask` auto-wires parent dependency and ensures proper propagation.
+- **Fetch injection**: `DashboardEnhanced` accepts an injected `fetch` for testability; defaults to global or `node-fetch` fallback.
+- **Reporting improvements**: `generateReport()` returns a consumable string; `summaryStats()` aggregates by status/priority.
+
+Performance & maintainability improvements
+------------------------------------------
+- **O(1) dependency checks** via `unresolvedDepsCount` map and `dependents` adjacency sets.
+- **Priority queue** reduces repeated full-list sorts for scheduling.
+- **Caching heavy computation** with key-based memoization and call counters; optional iterations parameter for tunable workloads.
+- **Modularized design** separating TaskManager logic from Dashboard, with typed events and clear interfaces.
+
+New features
+------------
+- Dynamic priority aging to lift long-waiting tasks.
+- Batch assignment and bulk task ingestion.
+- Cycle detection for dependency graphs.
+- Fetch injection for deterministic testing and offline operation.
+
+How to run tests
+----------------
+1. Install dependencies: `npm install`
+2. Run tests: `npm test`
+
+Files
+-----
+- Enhanced code: `src/dashboard-enhanced.ts`
+- Tests: `tests/dashboard-enhanced.test.ts`
+- Report: `dashboard-enhanced-report.txt`
+
+Notes
+-----
+- Original `input.ts` remains unmodified.
+- `heavyComputation()` defaults to 5,000,000 iterations; pass a smaller `iterations` value in tests or non-critical contexts.
