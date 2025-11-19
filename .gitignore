@@ -1,0 +1,8 @@
+# ignore node dependencies
+node_modules/
+
+# Optional common ignores
+dist/
+.env
+npm-debug.log
+.DS_Store
