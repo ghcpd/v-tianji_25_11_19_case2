@@ -1,0 +1,13 @@
+{
+  "name": "task-dashboard-enhanced",
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "test": "ts-node ./tests/dashboard-enhanced.test.ts"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.1",
+    "typescript": "^4.9.5",
+    "@types/node": "^18.11.18"
+  }
+}
